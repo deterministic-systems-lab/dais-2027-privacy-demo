@@ -132,7 +132,7 @@ display(indexed.select("driver","vehicle","day","pickup_tract","dropoff_tract","
 # MAGIC ## 3. Chicago's recipe + the attack (demo scale, in pandas)
 # MAGIC The published recipe suppresses a tract when its (tract, 15-min) bucket holds fewer than three trips. Real
 # MAGIC suppression depends on **all** city traffic, not just this fleet, so we model other traffic as a per-cell
-# MAGIC Poisson rate with a midday peak; `BG_SCALE` sets the volume. 10 -> ~17% of fleet trips suppressed, 5 -> ~34%,
+# MAGIC Poisson rate with a midday peak; `BG_SCALE` sets the volume. 10 -> about 17% of fleet trips suppressed, 5 -> about 34%,
 # MAGIC bracketing Chicago's published range of roughly 20% to a third. At demo scale we collect to the driver node; at
 # MAGIC production scale the same logic is a Spark window count plus the modeled background.
 
@@ -194,8 +194,8 @@ print(f"{n} drivers | {supp:.0%} of trips had their tract suppressed | "
 # COMMAND ----------
 
 # MAGIC %md
-# MAGIC At these defaults the demo lands near 64% at 3 known days and ~80% at 10, against a 0.25% chance baseline.
-# MAGIC `W_PLACES` was chosen on seed 0; seed 2 lands within a point. `BG_SCALE = 5` (~34% suppressed) costs about six
+# MAGIC At these defaults the demo lands near 64% at 3 known days and about 80% at 10, against a 0.25% chance baseline.
+# MAGIC `W_PLACES` was chosen on seed 0; seed 2 lands within a point. `BG_SCALE = 5` (about 34% suppressed) costs about six
 # MAGIC points at 3 days. Raising `N_DRIVERS` lowers the rate (a harder closed world) but it stays orders above chance.
 # MAGIC
 # MAGIC **Takeaway so far.** Every rule in the recipe was applied, yet a handful of ordinary sightings of one driver
