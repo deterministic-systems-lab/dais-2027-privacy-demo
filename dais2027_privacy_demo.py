@@ -27,7 +27,7 @@
 
 # COMMAND ----------
 
-CATALOG = "main"              # an existing catalog you can create a schema in
+CATALOG = "workspace"         # an existing catalog you can create a schema in ("workspace" on Free Edition, often "main" elsewhere)
 SCHEMA  = "telemetry_privacy_demo"
 
 N_DRIVERS   = 400            # closed-world size the attacker chooses among (chance = 1/400 = 0.25%)
